@@ -1,0 +1,262 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Explainability in GAN-Based Intrusion Detection Systems}
+
+
+
+\author{
+\IEEEauthorblockN{
+\begin{tabular}{c@{\hspace{2cm}}c}
+M. Tayyab & Abdullah \\
+\small 2025-SE-294 & \small 2025-SE-282
+\end{tabular}
+\\[0.8em]
+Anas Qasim\\
+\small 2025-SE-292
+}
+\IEEEauthorblockA{
+\small Department of Software Engineering\\
+University of Engineering and Technology, Lahore, Pakistan
+}
+}
+
+
+
+
+\maketitle
+
+
+\begin{abstract}
+Intrusion Detection Systems (IDS) play an important role in protecting computer networks from malicious activities. Generative Adversarial Networks (GANs) have been explored in cybersecurity to generate synthetic data and address challenges such as imbalanced attack classes. However, complex detection models can be difficult to interpret, making it challenging for security analysts to understand their predictions. Explainable Artificial Intelligence (XAI) techniques, including SHapley Additive exPlanations (SHAP) and Local Interpretable Model-agnostic Explanations (LIME), can help make these predictions more understandable. This paper presents a literature-based review of five selected studies covering GAN-based intrusion detection, explainable IDS, and the integration of explainability with generative models. It compares their research contributions and discusses challenges related to explanation reliability, consistency, generalization, and computational efficiency. The review highlights the need to evaluate explanation quality alongside detection performance to support the development of more transparent and trustworthy intrusion detection systems.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Intrusion Detection Systems, Generative Adversarial Networks, Explainable Artificial Intelligence, SHAP, LIME, Cybersecurity.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+The increasing reliance on computer networks, cloud services, and Internet-connected devices has made network security a major concern. Modern networks face various cyber threats, including denial-of-service attacks, unauthorized access, and malicious network traffic. Intrusion Detection Systems (IDS) are designed to monitor network activities and identify behaviour that may indicate a security threat. Machine learning and deep learning techniques have increasingly been explored to improve intrusion detection by learning patterns from network traffic. However, accurate threat detection remains challenging because attack patterns evolve, datasets may contain imbalanced classes, and complex models can be difficult to interpret \cite{Dunmore2023,Neupane2022}.
+
+Generative Adversarial Networks (GANs) have attracted considerable research interest in cybersecurity because of their ability to learn data distributions and generate synthetic samples. A conventional GAN consists of two components: a generator, which creates synthetic data, and a discriminator, which attempts to distinguish generated samples from real data. In intrusion detection research, GAN-based approaches have been investigated for data augmentation, addressing underrepresented attack classes, and supporting other security-related tasks. These applications may help address limitations in training data, but their effectiveness depends on factors such as model design, data quality, training stability, and evaluation methodology \cite{Dunmore2023}.
+
+Despite these developments, the use of complex models presents an important challenge: understanding why a particular network event is classified as normal or malicious. A detection system may produce a prediction without clearly identifying the features that influenced its decision. This lack of transparency can make it difficult for security analysts to evaluate alerts, investigate suspicious activities, and determine whether a model has learned meaningful patterns. Therefore, explainability is an important consideration when evaluating intelligent intrusion detection systems, alongside conventional measures of detection performance \cite{Neupane2022,Gaspar2024}.
+
+Explainable Artificial Intelligence (XAI) includes techniques designed to make model predictions more understandable to human users. Two widely studied post-hoc explanation methods are SHapley Additive exPlanations (SHAP) and Local Interpretable Model-agnostic Explanations (LIME). SHAP estimates the contributions of individual features to a model's prediction, whereas LIME approximates the model locally to explain a specific prediction. When applied to intrusion detection, these techniques can help identify which network-traffic features influenced a classification. However, explanations must be evaluated carefully because their clarity does not necessarily guarantee their stability, accuracy, or usefulness in real-world security environments \cite{Neupane2022,Gaspar2024}.
+
+
+This paper presents a literature-based review of research on explainability in GAN-based intrusion detection systems. It examines five selected studies covering GAN applications in cybersecurity, explainable intrusion detection, SHAP and LIME, and recent approaches combining generative models with explainability. The paper compares their contributions and discusses limitations involving explanation reliability, consistency, generalization, and computational requirements. It also identifies research gaps and future directions for improving the transparency and practical usefulness of GAN-based intrusion detection systems.
+
+
+To guide this review, the study addresses the following research questions:
+
+\begin{itemize}
+   \item \textbf{RQ1:} What explainability techniques have been investigated in relation to GAN-based intrusion detection systems?
+    \item \textbf{RQ2:} What challenges arise when explaining decisions made by GAN-based IDS?
+    \item \textbf{RQ3:} What research gaps and future directions exist in explainable GAN-based intrusion detection?
+\end{itemize}
+
+\section{Literature Review}
+
+
+\subsection{GAN-Based Intrusion Detection}
+
+Dunmore et al. presented a comprehensive survey of Generative Adversarial Networks in cybersecurity, with particular attention to their applications in intrusion detection systems. Their study examined how GANs can generate synthetic samples, address class imbalance, create adversarial examples, and support different cybersecurity tasks. The authors also reviewed commonly used GAN architectures, datasets, and evaluation metrics. Their findings provide a foundation for understanding the role of GANs in improving data representation and addressing challenges in intrusion detection. However, the study does not specifically investigate the integration of explainability techniques into GAN-based IDS \cite{Dunmore2023}.
+
+The main contribution of GAN-based approaches is their ability to learn data distributions and generate synthetic samples that may support training when some attack categories are underrepresented. However, synthetic data generation alone does not establish that an intrusion detection model will generalize well to unseen attacks. The quality of generated samples and the effect of data augmentation on detection performance therefore need to be evaluated carefully.
+
+\subsection{Explainable Intrusion Detection}
+
+Neupane et al. presented a comprehensive survey of Explainable Intrusion Detection Systems (X-IDS), examining the challenges of making AI-based intrusion detection models more transparent and interpretable. Their study reviewed black-box and white-box approaches and discussed the trade-offs between detection performance and the ability to explain model predictions. The authors also proposed a generic architecture that incorporates human-in-the-loop considerations and highlighted the need for stakeholder-specific explanations and suitable evaluation metrics. Their work provides an important foundation for understanding explainability in intrusion detection; however, it does not specifically investigate GAN-based IDS \cite{Neupane2022}.
+
+An important consideration in explainable intrusion detection is that explanations should be useful as well as understandable. Security analysts need to know whether an explanation accurately reflects the factors influencing a model prediction. Evaluation should therefore consider explanation reliability and consistency, rather than relying only on the presentation of feature importance.
+
+\subsection{Application of SHAP and LIME}
+
+SHAP and LIME are post-hoc techniques used to explain predictions made by machine-learning models. SHAP estimates feature contributions to individual predictions, while LIME builds a locally interpretable approximation around a particular prediction. Gaspar et al. investigated the application of SHAP and LIME in an intrusion detection system based on a Multi-Layer Perceptron (MLP). Their study demonstrates how post-hoc explainability techniques can be used to interpret machine-learning-based intrusion detection predictions. However, their work does not evaluate a GAN-based IDS. Therefore, it provides relevant background on explainability techniques rather than direct evidence of their integration with GAN-based intrusion detection systems \cite{Gaspar2024}.
+
+
+Although SHAP and LIME can provide insights into individual predictions, they do not automatically guarantee that the underlying model is correct or that its explanations remain consistent under changing conditions. Their suitability should be evaluated for the selected model, dataset, and intrusion detection task. This is particularly relevant when explainability techniques are considered alongside GAN-based methods.
+
+
+\subsection{Recent Research on Explainable GAN-Based IDS}
+
+Recent research has directly investigated the integration of explainability with GAN-based intrusion detection systems. 
+Komarchesqui et al. proposed a framework that uses SHAP to explain and optimize an existing GAN-based intrusion detection system. Their approach analyzes feature contributions to identify factors associated with false alarms and missed attacks. The authors also introduced a cluster-based undersampling strategy to reduce the computational cost of SHAP analysis. Their framework was evaluated using the CIC-DDoS2019 and CSE-CIC-IDS2018 datasets. This study provides direct evidence that SHAP can be integrated into the analysis and optimization of GAN-based intrusion detection systems \cite{Komarchesqui2026}.
+
+
+Hassan et al. presented a systematic review examining the integration of explainable artificial intelligence with generative models for IoT intrusion detection systems. Their review analyzed existing studies involving generative approaches, including GANs and conditional GANs, alongside explainability techniques such as SHAP and LIME. The authors identified challenges related to explanation stability, cross-dataset robustness, computational overhead, and deployment readiness. Their work provides broader evidence of the growing interest in combining generative models with explainability, while highlighting areas that require further research \cite{Hassan2026}.
+
+Together, these studies demonstrate progress toward combining generative models with explainability. However, challenges remain in evaluating the consistency and reliability of explanations across different datasets and network environments.
+
+
+
+\subsection{Summary of Literature Review}
+
+The reviewed literature covers three connected areas: GAN applications in cybersecurity, explainability techniques for intrusion detection, and the integration of generative models with explainable AI. Research on GANs highlights their potential for addressing data-related challenges, while studies on explainable IDS examine methods for making detection decisions more understandable. SHAP and LIME are among the techniques discussed for interpreting model predictions.
+
+Recent research has begun to connect these areas by investigating explainability in GAN-based intrusion detection systems. However, the available studies differ in their models, datasets, and research objectives. This makes it difficult to establish a common basis for evaluating their results. The literature therefore provides a foundation for further research, particularly in assessing explanation quality and reliability within GAN-based IDS.
+
+
+\subsection{Research Gap}
+
+The reviewed studies show progress in both GAN-based intrusion detection and explainable artificial intelligence. Earlier research mainly examined GAN applications in cybersecurity, explainable intrusion detection, and post-hoc techniques such as SHAP and LIME. More recent studies have started investigating the integration of explainability with generative intrusion detection systems.
+
+Despite this progress, several challenges remain. These include evaluating the reliability and consistency of explanations, testing their performance across different datasets, and considering the computational requirements of explainability methods. Furthermore, an explanation that identifies important features does not necessarily prove that a detection model has learned meaningful attack patterns.
+
+Therefore, further research is needed to evaluate explainability techniques specifically within GAN-based intrusion detection systems. This includes assessing explanation quality alongside detection performance and determining whether explanations are useful for security analysts in practical network environments.
+
+
+
+\section{Research Methodology}
+
+\subsection{Research Design}
+
+This study follows a literature-based research approach to examine explainability in GAN-based intrusion detection systems. It reviews existing research related to GAN applications in cybersecurity, explainable intrusion detection, and the integration of explainability techniques with generative models. No new detection model was developed, and no experimental testing was conducted.
+
+
+
+\subsection{Selection of Research Studies}
+
+Five research publications were included in this review with AI-assisted research support. AI assistance was used to support the identification and initial examination of relevant publications, while the final discussion was organized around the contributions and limitations of the selected studies. They were selected based on their relevance to GAN applications in cybersecurity, explainable intrusion detection, SHAP and LIME, and the integration of explainability with generative models. The publications were examined to identify their research objectives, methods, contributions, and relevance to the research questions. This review does not claim to be an exhaustive or systematic search of all available literature.
+
+
+
+\subsection{Analysis Procedure}
+
+The selected studies were compared according to their research objectives, methods, contributions, and limitations. Particular attention was given to the role of GANs in addressing data-related challenges and the use of explainability techniques to interpret intrusion detection predictions. The comparison was also used to identify challenges involving explanation reliability, consistency, generalization, and computational requirements.
+
+\subsection{Scope and Limitations}
+
+This study focuses on the five selected research publications and their relevance to explainability in GAN-based intrusion detection systems. It does not involve collecting a new dataset, implementing a GAN-based IDS, or conducting experimental evaluations. Therefore, the findings represent a comparison and synthesis of the selected literature rather than experimentally verified results. The limited number of reviewed publications also means that the findings should not be considered a comprehensive representation of all research in this field.
+
+\section{Comparative Analysis of Reviewed Studies}
+
+The selected studies address different aspects of GAN-based intrusion detection and explainable artificial intelligence. Some focus on generative methods for handling cybersecurity data, while others examine techniques for interpreting intrusion detection decisions. Recent research has also investigated the application of explainability to GAN-based intrusion detection. Table~\ref{tab:literature} summarizes the research focus and main contributions of the selected studies.
+
+
+\begin{table}[!t]
+\caption{Comparison of Reviewed Studies}
+\label{tab:literature}
+\centering
+\scriptsize
+\begin{tabularx}{\columnwidth}{|p{1.8cm}|p{1.5cm}|X|}
+\hline
+\textbf{Study} & \textbf{Research Focus} & \textbf{Main Contribution} \\
+\hline
+Dunmore et al. (2023) \cite{Dunmore2023} & GANs in cybersecurity & Reviews GAN applications and data-related challenges. \\
+\hline
+Neupane et al. (2022) \cite{Neupane2022} & Explainable IDS & Reviews interpretability methods and evaluation challenges. \\
+\hline
+Gaspar et al. (2024) \cite{Gaspar2024} & SHAP and LIME & Examines explanation methods in intrusion detection. \\
+\hline
+Komarchesqui et al. (2026) \cite{Komarchesqui2026} & Explainable GAN-based IDS & Applies SHAP to analyze and optimize a GAN-based IDS. \\
+\hline
+Hassan et al. (2026) \cite{Hassan2026} & Generative models and XAI in IoT IDS & Reviews integration challenges in IoT intrusion detection. \\
+\hline
+\end{tabularx}
+\end{table}
+
+
+\subsection{Cross-Study Interpretation}
+
+The selected studies differ in how directly they address explainability in GAN-based intrusion detection systems. Dunmore et al. examine GAN applications in cybersecurity but do not specifically focus on XAI. Neupane et al. review explainability methods for intrusion detection systems, while Gaspar et al. investigate SHAP and LIME in an MLP-based IDS rather than a GAN-based model. Komarchesqui et al. provide the most direct connection by applying SHAP to a GAN-based IDS. Hassan et al. offer a broader review of generative models and explainable AI in IoT intrusion detection.
+
+A key difference among these studies is their level of integration between generative models and explainability techniques. Findings from conventional IDS models cannot automatically be assumed to apply to GAN-based systems because their architectures and learning processes may differ. Variations in datasets, features, and evaluation methods also make direct comparisons difficult.
+
+Overall, the reviewed literature indicates that combining GAN-based intrusion detection with XAI is a developing research area. Further investigation is needed into explanation reliability, consistency across datasets, computational cost, and usefulness for security analysts.
+
+\section{Results and Discussion}
+
+
+\subsection{Findings from the Reviewed Studies}
+
+The reviewed studies reveal different levels of progress toward explainable GAN-based intrusion detection. Research on GANs and explainable IDS provides the foundations for combining generative methods with interpretable predictions. However, findings from conventional machine-learning-based IDS cannot automatically be generalized to GAN-based systems because their model architectures and learning processes differ.
+
+The most direct evidence of this integration comes from the application of SHAP to an existing GAN-based IDS by Komarchesqui et al. Hassan et al. provide a broader perspective through their review of generative models and explainability in IoT intrusion detection. Together, these studies indicate growing research interest in this area, but they do not establish that all explainability techniques perform reliably across different GAN architectures and datasets.
+
+A key finding is that detection performance alone is insufficient to establish the practical value of an explainable IDS. Explanation reliability, consistency, computational efficiency, and usefulness to security analysts also require evaluation.
+
+
+\subsection{Role of GANs in Intrusion Detection}
+
+GAN-based approaches can support intrusion detection by generating synthetic samples and helping address imbalanced datasets. This is particularly relevant when some attack categories have fewer training examples than others. However, the usefulness of generated data depends on its quality and its ability to represent meaningful attack patterns. Therefore, GAN-based data generation should be evaluated carefully rather than assumed to improve detection performance in every situation \cite{Dunmore2023}.
+
+\subsection{Role of Explainability Techniques}
+
+SHAP and LIME provide ways to understand the factors influencing individual model predictions. SHAP estimates the contribution of different features, while LIME explains a prediction through a locally interpretable approximation. These techniques can help security analysts understand why an intrusion detection system produces a particular alert. However, explanations also need to be assessed for reliability and consistency before they can be considered useful in practical security environments \cite{Neupane2022,Gaspar2024}.
+
+
+\subsection{Overall Discussion}
+
+The reviewed literature suggests that combining GAN-based intrusion detection with explainability may help address both data-related and interpretability challenges. However, improving detection performance and producing understandable explanations are separate objectives. A system must be evaluated on both rather than assuming that success in one guarantees success in the other.
+
+The application of SHAP to an existing GAN-based IDS by Komarchesqui et al. represents progress toward this integration. Nevertheless, further evaluation is needed to determine whether explanations remain reliable across different datasets, attack categories, and model configurations \cite{Komarchesqui2026}.
+
+Future research should examine explanation reliability, consistency, computational efficiency, and usefulness to security analysts alongside conventional detection metrics. These considerations are important for determining whether explainable GAN-based IDS can provide practical benefits in real-world network security environments.
+
+
+
+
+
+\section{Conclusion}
+
+This paper reviewed five selected studies related to GAN-based intrusion detection and explainable artificial intelligence. The literature indicates that GANs can help address data-related challenges in intrusion detection, while techniques such as SHAP and LIME can make model predictions more understandable. Recent research has also demonstrated the application of SHAP to the analysis and optimization of a GAN-based intrusion detection system.
+
+Despite this progress, important challenges remain, including explanation reliability, consistency, cross-dataset generalization, and computational efficiency. The reviewed studies also show that the integration of generative models and explainability is still developing and requires further investigation.
+
+This study is limited to a literature-based comparison of five selected publications. It does not implement a new intrusion detection model or conduct independent experiments. Consequently, its findings are based on the contributions and limitations reported in the reviewed research.
+
+Future work should investigate explainable GAN-based intrusion detection systems using diverse network traffic datasets. Such research should evaluate detection performance alongside explanation reliability, consistency, and usefulness for security analysts. This would help advance the development of more transparent and trustworthy intrusion detection systems.
+
+
+
+\begin{thebibliography}{00}
+
+\bibitem{Dunmore2023}
+A. Dunmore, J. Jang-Jaccard, F. Sabrina, and J. Kwak,
+``A comprehensive survey of generative adversarial networks (GANs) in cybersecurity intrusion detection,''
+\textit{IEEE Access}, vol. 11, pp. 76071--76094, 2023,
+doi: 10.1109/ACCESS.2023.3296707.
+
+\bibitem{Neupane2022}
+S. Neupane, J. Ables, W. Anderson, S. Mittal, S. Rahimi,
+I. Banicescu, and M. Seale,
+``Explainable intrusion detection systems (X-IDS): A survey of current methods, challenges, and opportunities,''
+\textit{IEEE Access}, vol. 10, pp. 112392--112415, 2022,
+doi: 10.1109/ACCESS.2022.3216617.
+
+\bibitem{Gaspar2024}
+D. Gaspar, P. Silva, and C. Silva,
+``Explainable AI for intrusion detection systems: LIME and SHAP applicability on multi-layer perceptron,''
+\textit{IEEE Access}, vol. 12, pp. 30164--30175, 2024,
+doi: 10.1109/ACCESS.2024.3368377.
+
+\bibitem{Komarchesqui2026}
+M. Komarchesqui, V. G. da Silva Ruffo, L. F. Carvalho, and M. L. Proença Jr.,
+``eXplainable Artificial Intelligence for Transparent Optimization of Deep Learning-Based Intrusion Detection Systems,''
+\textit{Journal of Network and Systems Management}, vol. 34, Art. no. 94, 2026,
+doi: 10.1007/s10922-026-10084-z.
+
+\bibitem{Hassan2026}
+J. A. Hassan, M. Abdullah, and D. Aljeaid,
+``Integrating explainable AI with generative models for IoT intrusion detection systems: A systematic review,''
+\textit{Frontiers in Computer Science}, vol. 8, Art. no. 1840175, 2026,
+doi: 10.3389/fcomp.2026.1840175.
+
+\end{thebibliography}
+
+
+\end{document}
